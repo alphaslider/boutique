@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Syne:wght@800&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #0a0a0a; --fg: #f0f0f0; --accent: #ff3e00; }
+        body { margin: 0; background: var(--bg); color: var(--fg); font-family: 'Syne', sans-serif; overflow-x: hidden; }
+
+        /* The "Boutique" Section */
+        section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 20px;
+            box-sizing: border-box;
+            border-bottom: 1px solid #222;
+        }
+
+        /* Massive Overlapping Text */
+        .big-text {
+            font-size: 15vw;
+            line-height: 0.8;
+            text-transform: uppercase;
+            margin: 0;
+            z-index: 1;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Fancy Handwriting Positioned Off-Center */
+        .handwritten {
+            font-family: 'Pinyon Script', cursive;
+            font-size: 8vw;
+            color: var(--accent);
+            position: absolute;
+            z-index: 2;
+            transform: rotate(-10deg);
+            pointer-events: none;
+            opacity: 0;
+            transition: all 1s ease-out;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            .big-text { font-size: 20vw; }
+            .handwritten { font-size: 12vw; }
+        }
+
+        /* Scroll Reveal State */
+        .reveal .handwritten { opacity: 1; transform: rotate(-5deg) translate(20px, -20px); }
+        .reveal .big-text { transform: scale(1.1); }
+    </style>
+</head>
+<body>
+
+    <section id="s1">
+        <h2 class="big-text">Vibe</h2>
+        <span class="handwritten" style="top: 40%; left: 20%;">Boutique</span>
+    </section>
+
+    <section id="s2">
+        <h2 class="big-text">Logic</h2>
+        <span class="handwritten" style="top: 45%; right: 15%;">Vanilla JS</span>
+    </section>
+
+    <section id="s3">
+        <h2 class="big-text">Audio</h2>
+        <span class="handwritten" style="top: 30%; left: 25%;">High Fidelity</span>
+    </section>
+
+    <script>
+        // The "Observer" Logic (Bird Mind checking the environment)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal');
+                } else {
+                    entry.target.classList.remove('reveal');
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
